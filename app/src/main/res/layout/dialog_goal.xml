@@ -2,24 +2,27 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layoutDirection="rtl"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="هدف چند روزه می‌خوای؟"
-        android:textSize="16sp"
-        android:textColor="#333333"
-        android:layout_marginBottom="16dp"/>
+        android:text="هدف چند روزه باشه؟"
+        android:textColor="@color/muted"
+        android:textSize="14sp" />
 
     <EditText
         android:id="@+id/etGoal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="تعداد روز هدف"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:hint="تعداد روز"
         android:inputType="number"
-        android:textSize="18sp"
-        android:gravity="center"/>
-
+        android:textColor="@color/ink"
+        android:textSize="28sp" />
 </LinearLayout>

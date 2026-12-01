@@ -4,11 +4,12 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -18,6 +19,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvDaysCount: TextView
     private lateinit var tvStartDate: TextView
     private lateinit var tvGoalStatus: TextView
+    private lateinit var tvEmpty: TextView
+    private lateinit var pbGoal: ProgressBar
     private lateinit var btnReset: Button
     private lateinit var btnSetGoal: Button
     private lateinit var rvHistory: RecyclerView
@@ -32,6 +35,8 @@ class MainActivity : AppCompatActivity() {
         tvDaysCount = findViewById(R.id.tvDaysCount)
         tvStartDate = findViewById(R.id.tvStartDate)
         tvGoalStatus = findViewById(R.id.tvGoalStatus)
+        tvEmpty = findViewById(R.id.tvEmpty)
+        pbGoal = findViewById(R.id.pbGoal)
         btnReset = findViewById(R.id.btnReset)
         btnSetGoal = findViewById(R.id.btnSetGoal)
         rvHistory = findViewById(R.id.rvHistory)
@@ -55,27 +60,30 @@ class MainActivity : AppCompatActivity() {
         val days = prefs.getDaysElapsed()
         val goal = prefs.getGoal()
         val startDate = prefs.getStartDate()
-        val sdf = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
+        val sdf = SimpleDateFormat("yyyy/MM/dd", Locale.US)
 
-        tvDaysCount.text = "$days روز"
-        tvStartDate.text = "شروع: ${sdf.format(Date(startDate))}"
+        tvDaysCount.text = "$days"
+        tvStartDate.text = "شروع  ${sdf.format(Date(startDate))}"
 
         if (goal > 0) {
+            pbGoal.visibility = View.VISIBLE
+            pbGoal.progress = minOf(100, days * 100 / goal)
             if (days >= goal) {
-                tvGoalStatus.text = "🎉 هدف $goal روزه رو پاس کردی!"
-                tvGoalStatus.setTextColor(getColor(R.color.green))
+                tvGoalStatus.text = "هدف $goal روزه کامل شد"
+                tvGoalStatus.setTextColor(getColor(R.color.gold_light))
             } else {
-                val remaining = goal - days
-                tvGoalStatus.text = "هدف: $goal روز | $remaining روز مونده"
-                tvGoalStatus.setTextColor(getColor(R.color.red))
+                tvGoalStatus.text = "هدف $goal روز  ·  ${goal - days} روز مانده"
+                tvGoalStatus.setTextColor(getColor(R.color.ivory))
             }
         } else {
+            pbGoal.visibility = View.GONE
             tvGoalStatus.text = "هدفی تعیین نشده"
-            tvGoalStatus.setTextColor(getColor(R.color.gray))
+            tvGoalStatus.setTextColor(getColor(R.color.muted))
         }
 
         val history = prefs.getHistory()
         historyAdapter.updateData(history)
+        tvEmpty.visibility = if (history.isEmpty()) View.VISIBLE else View.GONE
 
         updateWidget()
     }
@@ -84,10 +92,11 @@ class MainActivity : AppCompatActivity() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_reset, null)
         val etStartNumber = dialogView.findViewById<EditText>(R.id.etStartNumber)
         etStartNumber.setText("0")
+        dialogView.findViewById<Button>(R.id.btnStart0).setOnClickListener { etStartNumber.setText("0") }
+        dialogView.findViewById<Button>(R.id.btnStart1).setOnClickListener { etStartNumber.setText("1") }
 
-        AlertDialog.Builder(this)
-            .setTitle("ریست کردن")
-            .setMessage("از چه عددی شروع کنیم؟")
+        MaterialAlertDialogBuilder(this)
+            .setTitle("ریست")
             .setView(dialogView)
             .setPositiveButton("ریست") { _, _ ->
                 val startNum = etStartNumber.text.toString().toIntOrNull() ?: 0
@@ -103,7 +112,7 @@ class MainActivity : AppCompatActivity() {
 
                 prefs.reset(startNum)
                 updateUI()
-                Toast.makeText(this, "ریست شد!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "ریست شد", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("لغو", null)
             .show()
@@ -114,7 +123,7 @@ class MainActivity : AppCompatActivity() {
         val etGoal = dialogView.findViewById<EditText>(R.id.etGoal)
         etGoal.setText(prefs.getGoal().toString())
 
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle("تعیین هدف")
             .setView(dialogView)
             .setPositiveButton("ذخیره") { _, _ ->

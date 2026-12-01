@@ -1,25 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layoutDirection="rtl"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="از چه روزی شروع کنیم؟"
-        android:textSize="16sp"
-        android:textColor="#333333"
-        android:layout_marginBottom="16dp"/>
+        android:text="از چه عددی شروع کنیم؟"
+        android:textColor="@color/muted"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStart0"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="0"
+            android:textColor="@color/ink"
+            app:cornerRadius="22dp"
+            app:strokeColor="@color/hairline" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStart1"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="1"
+            android:textColor="@color/ink"
+            app:cornerRadius="22dp"
+            app:strokeColor="@color/hairline" />
+    </LinearLayout>
 
     <EditText
         android:id="@+id/etStartNumber"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="شماره شروع (پیش‌فرض: 0)"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:hint="عدد دلخواه"
         android:inputType="number"
-        android:textSize="18sp"
-        android:gravity="center"/>
-
+        android:textColor="@color/ink"
+        android:textSize="28sp" />
 </LinearLayout>
